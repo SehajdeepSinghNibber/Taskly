@@ -4,7 +4,7 @@ import { config } from "./src/config/config.js";
 
 const startServer = async (): Promise<void> => {
   try {
-    const PORT = config.PORT || 8000;
+    const PORT = Number(config.PORT) || 8000;
 
     await connectDB();
 

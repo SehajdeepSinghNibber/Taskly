@@ -24,9 +24,15 @@ export const addTask = async (req: Request,res: Response)=>{
     try {
         const { title, description } = req.body
 
-        if(!title?.trim()){
+        if(typeof title !== "string" || !title.trim()){
             return res.status(400).json({
             message: "Title is required",
+            });
+        }
+
+        if(description !== undefined && typeof description !== "string"){
+            return res.status(400).json({
+                message: "Description must be a string",
             });
         }
 
@@ -56,9 +62,21 @@ export const updateTask = async (req: Request,res: Response)=>{
         const { id } = req.params;
         const { title, description } = req.body
 
-        if(!title?.trim()){
+        if(!mongoose.isValidObjectId(id)){
+            return res.status(400).json({
+                message: "Invalid task ID",
+            });
+        }
+
+        if(typeof title !== "string" || !title.trim()){
             return res.status(400).json({
                 message: "Title is required",
+            });
+        }
+
+        if(description !== undefined && typeof description !== "string"){
+            return res.status(400).json({
+                message: "Description must be a string",
             });
         }
 
@@ -100,6 +118,12 @@ export const updateTask = async (req: Request,res: Response)=>{
 export const deleteTask = async (req: Request,res: Response)=>{
     try {
         const { id } = req.params;
+
+        if(!mongoose.isValidObjectId(id)){
+            return res.status(400).json({
+                message: "Invalid task ID",
+            });
+        }
 
         const task = await Task.findOneAndDelete({
             _id: id,

@@ -89,7 +89,7 @@ export const login = async (req: Request,res: Response)=>{
         const isPasswordCorrect = await bcrypt.compare(password, user.password);
 
         if(!isPasswordCorrect){
-            return res.status(400).json({
+            return res.status(401).json({
                 message:"Invalid Credentials"
             })
         }
@@ -119,7 +119,11 @@ export const login = async (req: Request,res: Response)=>{
 
 export const logout = async (req: Request,res: Response)=>{
     try {
-        res.cookie("jwt","",{maxAge:0})
+        res.clearCookie("jwt", {
+            httpOnly: true,
+            sameSite: "strict",
+            secure: process.env.NODE_ENV === "production",
+        });
         res.status(200).json({
             message: "Logged Out Successfully"
         })
