@@ -1,7 +1,13 @@
 import express from 'express';
+import taskRouter from './routes/task.route.js';
+import authRouter from './routes/authRouter.js';
+import { protectRoute } from './middleware/protectRoute.js';
 
 const app = express();
 
 app.use(express.json());
+
+app.use("/api/auth",authRouter);
+app.use("/api/tasks",protectRoute,taskRouter);
 
 export default app;
