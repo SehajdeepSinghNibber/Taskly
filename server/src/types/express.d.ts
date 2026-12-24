@@ -1,15 +1,11 @@
 import type { Types } from "mongoose";
 
-declare global {
-    namespace Express {
-        interface Request {
-            user?: {
-                _id: Types.ObjectId | string;
-                name: string;
-                email: string;
-            };
-        }
+declare module "express-serve-static-core" {
+    interface Request {
+        user?: {
+            _id: Types.ObjectId | string;
+            name: string;
+            email: string;
+        };
     }
 }
-
-export {};

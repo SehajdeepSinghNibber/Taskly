@@ -3,7 +3,6 @@ import mongoose, { Schema, Types } from "mongoose";
 interface ITask {
   title: string;
   description?: string;
-  completed: boolean;
   user: Types.ObjectId;
 }
 
@@ -17,10 +16,6 @@ const taskSchema = new Schema<ITask>(
     description: {
       type: String,
       default: "",
-    },
-    completed: {
-      type: Boolean,
-      default: false,
     },
     user: {
       type: Schema.Types.ObjectId,
